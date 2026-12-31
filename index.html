@@ -60,6 +60,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #bug:focus,#para:focus{border-color:#ffe27a;box-shadow:0 0 0 4px rgba(255,200,30,.2)}
 .handa #go input{pointer-events:auto}.play #go input{pointer-events:none}#para{pointer-events:auto}#para[hidden]{display:none}
 @media(max-height:480px){#bug,#para{height:42px}}
+#go #tip{font-size:clamp(14px,1.2vw,17px);color:#ffd23a}@media(max-height:480px){#go #tip{display:none}}
+#end.tinda h2,#end.tinda dl,#end.tinda .hint{display:none}#end.tinda{gap:10px;bottom:max(16px,env(safe-area-inset-bottom));padding:0}
+#tinda{display:grid;justify-items:center;gap:10px;width:100%;min-width:0;pointer-events:auto}#tinda[hidden]{display:none}
+#mga{position:relative;display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px 20px;-webkit-overflow-scrolling:touch}#mga::-webkit-scrollbar{display:none}
+#mga button{flex:none;height:44px;padding:0 17px;border-radius:12px;border:2px solid rgba(255,200,30,.38);background:rgba(30,4,10,.84);color:#ffe2a0;font:700 16px "Baloo 2",system-ui,sans-serif;white-space:nowrap}
+#mga button[aria-checked=true]{background:#ffc81e;border-color:#ffe27a;color:#3a0710}
+#sindi{height:54px;min-width:216px;padding:0 26px;border-radius:14px;border:2px solid #ffc81e;background:rgba(46,6,12,.9);color:#ffe2a0;font:700 21px "JetBrains Mono",monospace;box-shadow:0 0 0 4px rgba(255,200,30,.15),0 0 36px rgba(255,150,30,.5)}
+#sindi::before{content:"> ";color:#ff6a4a}#sindi::after{content:"()";color:#ff6a4a}#sindi[aria-pressed=true]{background:#d3122c;border-color:#ff8a6a}#sindi[aria-pressed=true]::before,#sindi[aria-pressed=true]::after{color:#ffd9a0}
+#end.tinda .acts button{height:44px;font-size:15px;padding:0 18px;box-shadow:none}
+#go p{padding:0 22px;text-align:center;text-wrap:balance}
+#mga::before,#mga::after{content:"";margin:auto}
+@media(min-width:620px){#end.tinda{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}#end.tinda #tinda:not([hidden]){display:contents}#mga{pointer-events:auto;flex:0 0 100%}#sindi{pointer-events:auto}#end.tinda .acts button{height:54px}#para{order:9}}
+@media(max-height:480px){#end.tinda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}#tinda{display:contents}#tinda[hidden]{display:none}#mga{flex-wrap:nowrap;justify-content:flex-start;pointer-events:auto}#mga button{height:36px;font-size:14px}#sindi{height:44px;font-size:17px;min-width:170px;pointer-events:auto}}
 </style>
 </head>
 <body>
@@ -67,10 +80,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <h1>Goodbye Production</h1>
 <div id="load"><span class="yes">Inaayos ang Media Noche…</span><p class="no">Hindi kaya ng browser na ito ang 3D. Buksan ang link sa Chrome o Safari.</p></div>
 <div id="chat" role="log" aria-live="polite" aria-label="Mga chat ni Mang Boy"></div>
-<div id="go"><p>Huwag mag-deploy ng December 31.</p><input id="bug" type="text" maxlength="32" autocomplete="off" enterkeyhint="go" placeholder="Ano ang mawawala sa 2027?" aria-label="Ano ang gusto mong mawala sa 2027?"><button id="light" type="button" aria-label="Sindihan!">sindihan</button></div>
+<div id="go"><p>Huwag mag-deploy ng December 31.</p><p id="tip">✦ Pindutin ang mga parol ✦</p><input id="bug" type="text" maxlength="32" autocomplete="off" enterkeyhint="go" placeholder="Ano ang mawawala sa 2027?" aria-label="Ano ang gusto mong mawala sa 2027?"><button id="light" type="button" aria-label="Sindihan!">sindihan</button></div>
 <section id="end" hidden>
   <h2>Manigong Bagong Taon, mga ka-dev!</h2>
   <dl><div><dt>Production</dt><dd>0</dd></div><div><dt>Daliri</dt><dd>10/10</dd></div><div><dt>Lechon</dt><dd>chicharon na</dd></div></dl>
+  <div id="tinda" hidden><div id="mga" role="radiogroup" aria-label="Pumili ng paputok"></div><button id="sindi" type="button" aria-pressed="false">sindihan</button></div>
   <input id="para" type="text" maxlength="32" autocomplete="off" placeholder="Pangalan ng padadalhan" aria-label="Pangalan ng padadalhan" hidden><div class="acts"><button id="revert" type="button">git revert</button><button id="share" type="button">I-share</button></div>
   <p class="hint">Pindutin ang langit para magpaputok pa.</p>
 </section>
