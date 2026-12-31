@@ -50,6 +50,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #mute svg{width:24px}#mute .off,#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=true] .off{display:block}
 @media(max-height:480px){#end{gap:6px}.hint{display:none}#light{height:52px;font-size:21px}#go{gap:6px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){#chat div,#end{animation:none}}
+#light,#revert{font-family:"JetBrains Mono",monospace;font-weight:700;color:#ffe2a0;background:rgba(46,6,12,.88);border:2px solid #ffc81e;border-radius:14px;box-shadow:0 0 0 4px rgba(255,200,30,.15),0 0 36px rgba(255,150,30,.5),inset 0 0 18px rgba(255,90,40,.3)}
+#light{font-size:23px}#light::before{content:"> ";color:#ff6a4a}#light::after{content:"()";color:#ff6a4a}
+#share{border-radius:14px;border:2px solid #d3122c;background:rgba(46,6,12,.72);color:#ffe2a0}
+#mute{border-radius:14px;border:1px solid rgba(255,200,30,.55);color:#ffe2a0;background:rgba(46,6,12,.7)}
+#chat div{border-radius:14px;border-left:3px solid #ffc81e}
+.home #end h2,.home #end dl,.home #end .hint{display:none}
 </style>
 </head>
 <body>
@@ -57,7 +63,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <h1>Goodbye Production</h1>
 <div id="load"><span class="yes">Inaayos ang Media Noche…</span><p class="no">Hindi kaya ng browser na ito ang 3D. Buksan ang link sa Chrome o Safari.</p></div>
 <div id="chat" role="log" aria-live="polite" aria-label="Mga chat ni Mang Boy"></div>
-<div id="go"><p>Huwag mag-deploy ng December 31.</p><button id="light" type="button">Sindihan!</button></div>
+<div id="go"><p>Huwag mag-deploy ng December 31.</p><button id="light" type="button" aria-label="Sindihan!">sindihan</button></div>
 <section id="end" hidden>
   <h2>Manigong Bagong Taon, mga ka-dev!</h2>
   <dl><div><dt>Production</dt><dd>0</dd></div><div><dt>Daliri</dt><dd>10/10</dd></div><div><dt>Lechon</dt><dd>chicharon na</dd></div></dl>
