@@ -56,6 +56,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #mute{border-radius:14px;border:1px solid rgba(255,200,30,.55);color:#ffe2a0;background:rgba(46,6,12,.7)}
 #chat div{border-radius:14px;border-left:3px solid #ffc81e}
 .home #end h2,.home #end dl,.home #end .hint{display:none}
+#bug,#para{width:min(340px,86vw);height:50px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,200,30,.7);background:rgba(30,4,10,.86);color:#fff3d0;font:600 17px "Baloo 2",system-ui,sans-serif;text-align:center;outline:none;pointer-events:none}
+#bug:focus,#para:focus{border-color:#ffe27a;box-shadow:0 0 0 4px rgba(255,200,30,.2)}
+.handa #go input{pointer-events:auto}.play #go input{pointer-events:none}#para{pointer-events:auto}#para[hidden]{display:none}
+@media(max-height:480px){#bug,#para{height:42px}}
 </style>
 </head>
 <body>
@@ -63,11 +67,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <h1>Goodbye Production</h1>
 <div id="load"><span class="yes">Inaayos ang Media Noche…</span><p class="no">Hindi kaya ng browser na ito ang 3D. Buksan ang link sa Chrome o Safari.</p></div>
 <div id="chat" role="log" aria-live="polite" aria-label="Mga chat ni Mang Boy"></div>
-<div id="go"><p>Huwag mag-deploy ng December 31.</p><button id="light" type="button" aria-label="Sindihan!">sindihan</button></div>
+<div id="go"><p>Huwag mag-deploy ng December 31.</p><input id="bug" type="text" maxlength="32" autocomplete="off" enterkeyhint="go" placeholder="Ano ang mawawala sa 2027?" aria-label="Ano ang gusto mong mawala sa 2027?"><button id="light" type="button" aria-label="Sindihan!">sindihan</button></div>
 <section id="end" hidden>
   <h2>Manigong Bagong Taon, mga ka-dev!</h2>
   <dl><div><dt>Production</dt><dd>0</dd></div><div><dt>Daliri</dt><dd>10/10</dd></div><div><dt>Lechon</dt><dd>chicharon na</dd></div></dl>
-  <div class="acts"><button id="revert" type="button">git revert</button><button id="share" type="button">I-share</button></div>
+  <input id="para" type="text" maxlength="32" autocomplete="off" placeholder="Pangalan ng padadalhan" aria-label="Pangalan ng padadalhan" hidden><div class="acts"><button id="revert" type="button">git revert</button><button id="share" type="button">I-share</button></div>
   <p class="hint">Pindutin ang langit para magpaputok pa.</p>
 </section>
 <button id="mute" type="button" aria-pressed="false" aria-label="Patayin ang tunog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.500q3 3.500 0 7M18.500 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
