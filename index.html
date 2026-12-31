@@ -70,6 +70,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #sindi::before{content:"> ";color:#ff6a4a}#sindi::after{content:"()";color:#ff6a4a}#sindi[aria-pressed=true]{background:#d3122c;border-color:#ff8a6a}#sindi[aria-pressed=true]::before,#sindi[aria-pressed=true]::after{color:#ffd9a0}
 #end.tinda .acts button{height:44px;font-size:15px;padding:0 18px;box-shadow:none}
 #go p{padding:0 22px;text-align:center;text-wrap:balance}
+#bg{display:none;position:fixed;right:18px;top:calc(max(14px,env(safe-area-inset-top)) + 68px);z-index:5;height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,200,30,.55);background:rgba(46,6,12,.78);color:#ffe2a0;font:700 14px "Baloo 2",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.tinda #bg{display:block}
 #mga::before,#mga::after{content:"";margin:auto}
 @media(min-width:620px){#end.tinda{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}#end.tinda #tinda:not([hidden]){display:contents}#mga{pointer-events:auto;flex:0 0 100%}#sindi{pointer-events:auto}#end.tinda .acts button{height:54px}#para{order:9}}
 @media(max-height:480px){#end.tinda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}#tinda{display:contents}#tinda[hidden]{display:none}#mga{flex-wrap:nowrap;justify-content:flex-start;pointer-events:auto}#mga button{height:36px;font-size:14px}#sindi{height:44px;font-size:17px;min-width:170px;pointer-events:auto}}
@@ -88,6 +90,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
   <input id="para" type="text" maxlength="32" autocomplete="off" placeholder="Pangalan ng padadalhan" aria-label="Pangalan ng padadalhan" hidden><div class="acts"><button id="revert" type="button">git revert</button><button id="share" type="button">I-share</button></div>
   <p class="hint">Pindutin ang langit para magpaputok pa.</p>
 </section>
+<button id="bg" type="button">Ingay sa likod: Mahina</button>
 <button id="mute" type="button" aria-pressed="false" aria-label="Patayin ang tunog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.500q3 3.500 0 7M18.500 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <script src="film.js"></script>
 </body>
